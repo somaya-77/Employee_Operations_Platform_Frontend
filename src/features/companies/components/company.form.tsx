@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { companyInputs } from "@/lib/constance/forms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import TypeInputs from "@/components/shared/forms/type-inputs";
-import { showCompanyAction } from "../actions/show-company.action";
+
 import { updateCompanyAction } from "../actions/update-company.action";
 import { createCompanyAction } from "@/features/companies/actions/post-company.action";
 import { CompanyDefaultValue, CompanySchema, CompanySchemaType } from "../schemas/company.schema";
+import { showCompany } from "../services/show-company.service";
 
 export default function CompanyForm({ id }: { id?: string }) {
     // navigate
@@ -29,7 +30,7 @@ export default function CompanyForm({ id }: { id?: string }) {
     useEffect(() => {
         if (id) {
             // fetch company data by id
-            showCompanyAction(id).then((response) => {
+            showCompany(id).then((response) => {
                 const company = response.data;
                 const admin = company.users?.[0];
 

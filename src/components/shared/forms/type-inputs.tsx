@@ -3,6 +3,8 @@
 import { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import TextTypeInput from "./text-type-input";
 import PasswordTypeInput from "./password-type-input";
+import TextareaType from "./textarea-type";
+import SelectType from "./select-type";
 
 export interface TypeInputProps<T extends FieldValues> {
     form: UseFormReturn<T>;
@@ -10,10 +12,10 @@ export interface TypeInputProps<T extends FieldValues> {
     placeholder?: string;
     label?: string;
     type?: string;
+    options?: { value: string, option: string }[];
 }
 
-export default function TypeInputs<T extends FieldValues>({ form, name, placeholder, label, type }: TypeInputProps<T>) {
-    const inputStyle = "w-full flex flex-col gap-2"
+export default function TypeInputs<T extends FieldValues>({ form, name, placeholder, label, type, options }: TypeInputProps<T>) {
 
     const labelText = label || "";
     switch (type) {
@@ -22,28 +24,18 @@ export default function TypeInputs<T extends FieldValues>({ form, name, placehol
 
         case "password":
             return <PasswordTypeInput<T> label={labelText} form={form} name={name} placeholder={placeholder} />
+
+        case "textarea":
+            return <TextareaType<T> label={labelText} form={form} name={name} placeholder={placeholder} />
+
+        case "select":
+            return <SelectType<T> label={labelText} form={form} name={name} options={options} />
+
         case "phone":
-            // return <PhoneTypeInput<T> label={labelText} form={form} name={name} />
+        // return <PhoneTypeInput<T> label={labelText} form={form} name={name} />
 
         case "otp":
-            // return <OTPTypeInput<T> form={form} name={name} />
-
-
-        // case "checkbox":
-        //     return (
-        //         <div className={inputStyle}>
-        //             <div className="flex items-center gap-2 mb-5">
-        //                 <Controller
-        //                     control={form.control}
-        //                     name={props.name}
-        //                     render={({ field }) => (
-        //                         <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-        //                     )}
-        //                 />
-        //                 <Label>{labelText}</Label>
-        //             </div>
-        //         </div>
-        //     )
+        // return <OTPTypeInput<T> form={form} name={name} />
 
         default:
             return null;

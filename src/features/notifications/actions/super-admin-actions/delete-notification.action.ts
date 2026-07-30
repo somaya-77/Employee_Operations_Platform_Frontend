@@ -1,16 +1,19 @@
 "use server";
 
 import { authOptions } from "@/auth";
+import { revalidatePath } from "next/cache";
 import { getServerSession } from "next-auth";
-import { getPlatform } from "../services/get-platform-stats.service";
+import { deleteSuperAdminNotificationsService } from "../../service/super-admin-service/delete-notification.service";
 
-export async function getPlatformAction() {
+
+export async function deleteNotificationAction(id: string) {
     const session = await getServerSession(authOptions);
     if (!session) return { success: false, message: "Unauthorized" };
 
-    const result = await getPlatform();
+    const result = await deleteSuperAdminNotificationsService(id);
     
     if (result.success) {
+        revalidatePath("/notifications");
         return { success: true, data: result.data };
     }
     

@@ -4,11 +4,12 @@ import Attendance from "./attendance";
 import StatsGrid from "../super-admin/StatsGrid";
 import HeaderDashboard from "../header-dashboard";
 import { getCompanyAdminStatsConfig } from "@/lib/constance/dashboard";
-import { getCompanyAdminDashboardAction } from "../../actions/company-admin-dashboard.action";
+
+import { getCompanyAdminDashboard } from "../../services/company-admin/get-company-admin-dashboard.service";
 
 export default async function CompanyAdminDashboard() {
     // Get data
-    const { data } = await getCompanyAdminDashboardAction()
+    const { data } = await getCompanyAdminDashboard()
     const { stats, recent } = data;
 
     const cards = getCompanyAdminStatsConfig(stats);

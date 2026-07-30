@@ -14,9 +14,9 @@ export default function UserStats({ users }: { users: any }) {
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {[
-                    { label: "Total Users", value: users.total.toLocaleString(), color: "text-violet-500", bg: "bg-violet-500/10" },
-                    { label: "Active Users", value: users.active.toLocaleString(), color: "text-emerald-500", bg: "bg-emerald-500/10" },
-                    { label: "Inactive Users", value: users.inactive.toLocaleString(), color: "text-slate-500", bg: "bg-slate-500/10" },
+                    { label: "Total Users", value: users.total.toLocaleString() ?? 0, color: "text-violet-500", bg: "bg-violet-500/10" },
+                    { label: "Active Users", value: users.active.toLocaleString() ?? 0, color: "text-emerald-500", bg: "bg-emerald-500/10" },
+                    { label: "Inactive Users", value: users.inactive.toLocaleString() ?? 0, color: "text-slate-500", bg: "bg-slate-500/10" },
                     { label: "Activity Rate", value: `${users.activity_rate}%`, color: "text-blue-500", bg: "bg-blue-500/10" },
                 ].map((s) => (
                     <div key={s.label} className="rounded-xl border border-border bg-sidebar p-5">

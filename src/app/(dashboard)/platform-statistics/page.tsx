@@ -1,15 +1,17 @@
 
-import { getPlatformAction } from "@/features/platform-statistics/actions/get-platform.action";
+export const dynamic = "force-dynamic";
+
 import CompaniesStats from "@/features/platform-statistics/components/companies-stats";
 import UserStats from "@/features/platform-statistics/components/user-stats";
 import Operations from "@/features/platform-statistics/components/operations";
 import Growth from "@/features/platform-statistics/components/growth";
+import { getPlatform } from "@/features/platform-statistics/services/get-platform-stats.service";
 
 
 export default async function PlatformStatisticsPage() {
 
-    const { data } = await getPlatformAction()
-    const { companies, users, operations, chart } = data
+    const { data } = await getPlatform()
+    const { companies = [], users =[], operations=[], chart=[] } = data || {}
 
     return (
         <div className="space-y-6">

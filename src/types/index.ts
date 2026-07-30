@@ -36,7 +36,7 @@ export type TypeForm = {
 
 export interface User {
     id: number;
-    
+
     name: string;
     email: string;
     role: Role;
@@ -47,20 +47,23 @@ export interface Data {
     id: number;
     label: string;
     placeholder?: string | undefined;
+    options?: { value: string, option: string }[];
+
     type: string;
     name: string;
 }
 
 export interface AuthFormProps<T extends FieldValues> {
-    title: "Login";
+    title?: string;
     data: Data[];
     titleBtn: string;
     handleSubmit: (e?: React.BaseSyntheticEvent) => void;
-    path: string;
+    path?: string;
     form: UseFormReturn<T>;
     titleLinkPage?: string;
     description?: string;
     icon?: boolean;
     email?: string | null | undefined;
     generalErrorMessage?: string;
+    children?: React.ReactNode;
 }

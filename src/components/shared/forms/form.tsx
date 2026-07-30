@@ -7,44 +7,24 @@ import { Button } from "@/components/ui/button";
 import { AuthFormProps } from "@/types";
 
 
-
-
-export default function Form<T extends FieldValues>({ title, data, titleBtn, handleSubmit, path, form, titleLinkPage, icon, email }: AuthFormProps<T>) {
-    // const forgotPasswordMutation = useForgotPasswordMutation();
-
-    // const handleResendOTP = (email: ForgotPasswordFormValues) => {
-    //     forgotPasswordMutation.mutate(email);
-    // };
+export default function Form<T extends FieldValues>({ title, data, titleBtn, handleSubmit, form, children }: AuthFormProps<T>) {
 
     return (
         <>
             <form onSubmit={handleSubmit} >
                 <div className="flex flex-col gap-6 justify-center items-center w-full ">
-                    {/* <div className="flex gap-6 w-full">
-                        {data
-                            .filter(item => item.name === "firstName" || item.name === "lastName")
-                            .map(item => (
-                                <div key={item.id} className="w-1/2">
-                                    <TypeInputs form={form}
-                                        type={item.type}
-                                        label={item.label}
-                                        placeholder={item.placeholder}
-                                        name={item.name as Path<T>} />
-                                </div>
-                            ))}
-                    </div> */}
 
                     {data
-                        .filter(item => item.name !== "firstName" && item.name !== "lastName")
                         .map(item => (
                             <div key={item.id} className="w-full">
                                 <TypeInputs form={form}
                                     type={item.type}
                                     label={item.label}
                                     placeholder={item.placeholder}
+                                    options={item.options}
                                     name={item.name as Path<T>} />
 
-                                {(title === "Login" && item.type === "password") &&
+                                {(title === "" && item.type === "password") &&
                                     <Link href="/forgot-password" className="flex justify-end text-maroon-700 dark:text-softPink-300 text-sm font-semibold">
                                         Forgot password
                                     </Link>
@@ -53,13 +33,21 @@ export default function Form<T extends FieldValues>({ title, data, titleBtn, han
                         ))}
                 </div>
 
-                {/* {title === "Verify OTP" && (
-                    <OTPTimer initialSeconds={60} onResend={handleResendOTP} email={email} />
-                )} */}
+                {children ? <div className="flex gap-4 mt-10 flex-1">
+                    <Button variant="default"
+                        isLoading={form.formState.isSubmitting}
+                        type="submit" className="w-1/2">{titleBtn}
+                    </Button>
+                    <div className="w-1/2">
+                        {children}
+                    </div>
+                </div>
+                    :
+                    <Button
+                        isLoading={form.formState.isSubmitting}
+                        type="submit" className="w-full mt-6">{titleBtn}
+                    </Button>}
 
-                <Button
-                isLoading={form.formState.isSubmitting}
-                    type="submit" className="w-full mt-6">{titleBtn}</Button>
             </form>
         </>
     )
