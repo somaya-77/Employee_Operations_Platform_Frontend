@@ -8,6 +8,7 @@ declare type SuccessResponse<T> = {
     token: string; 
 };
 
+
 declare type PaginationData<T> = {
     metadata: {
         currentPage: number,

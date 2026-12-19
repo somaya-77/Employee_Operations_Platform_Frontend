@@ -1,29 +1,25 @@
-
-
 import axios from "axios";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
 
 export const axiosServer = async () => {
     const session = await getServerSession(authOptions);
-if (!session?.accessToken) {
+    const accessToken = session?.accessToken;
+
+    if (!accessToken) {
         throw new Error("No active session");
     }
-    
-    const instance = axios.create({
-        baseURL: process.env.NEXT_PUBLIC_API_URL,
+
+    const baseURL = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL;
+    if (!baseURL) {
+        throw new Error("API base URL is not configured");
+    }
+
+    return axios.create({
+        baseURL,
         headers: {
             "Content-Type": "application/json",
-            Authorization: session?.accessToken ? `Bearer ${session.accessToken}` : "",
+            Authorization: `Bearer ${accessToken}`,
         },
     });
-
-    instance.interceptors.request.use((config) => {
-        if(session?.accessToken) {
-            config.headers.Authorization = `Bearer ${session.accessToken}`
-        }
-        return config;
-    })
-
-    return instance;
 };

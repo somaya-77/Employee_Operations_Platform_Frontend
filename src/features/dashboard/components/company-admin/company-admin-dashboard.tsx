@@ -9,9 +9,18 @@ import { getCompanyAdminDashboard } from "../../services/company-admin/get-compa
 
 export default async function CompanyAdminDashboard() {
     // Get data
-    const { data } = await getCompanyAdminDashboard()
-    const { stats, recent } = data;
-
+    const payload = await getCompanyAdminDashboard();
+    const dashboardData = payload?.data ?? payload;
+    if (!dashboardData?.stats) {
+        return (
+            <div className="p-6 text-sm text-muted-foreground">
+                تعذر تحميل بيانات لوحة التحكم حاليًا. أعد المحاولة أو تحقق من صلاحيات الحساب.
+            </div>
+        );
+    }
+    
+    const { stats, recent = [] } = dashboardData;
+    console.log("dashboardData",stats)
     const cards = getCompanyAdminStatsConfig(stats);
     return (
         <div className="space-y-8">

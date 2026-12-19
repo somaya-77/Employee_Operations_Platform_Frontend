@@ -10,7 +10,7 @@ export default async function DashboardPage() {
 
     // Role-based rendering logic
     const role = session?.user?.role as string;
-
+    // console.log("User role:", session);
     return (
         <div className="">
             {role === ROLES.SUPER_ADMIN && (

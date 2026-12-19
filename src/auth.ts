@@ -64,6 +64,7 @@ export const authOptions: NextAuthOptions = {
                 token.accessToken = u.token;
                 token.user = u.user;
                 token.role = u.user.role;
+                token.companyId = u.user.companyId;
                 token.exp = Math.floor(Date.now() / 1000) + (30 * 24 * 60 * 60);
             }
             return token;
@@ -73,6 +74,7 @@ export const authOptions: NextAuthOptions = {
                 session.accessToken = token.accessToken as string;
                 session.user = token.user as any;
                 session.user.role = token.role as string;
+                session.user.companyId = token.companyId as string;
             }
             return session;
         },

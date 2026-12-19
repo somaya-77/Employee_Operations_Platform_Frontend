@@ -16,7 +16,7 @@ export const greeting =
 export const getSuperAdminStatsConfig = (stats: any) => [
     {
         label: "Total Companies",
-        value: stats.companies.total,
+        value: stats.companies?.total,
         sub: `${stats.companies.active} Active`,
         trend: `+${stats.companies.new_this_month} This Month`,
         positive: true,
@@ -57,13 +57,73 @@ export const getSuperAdminStatsConfig = (stats: any) => [
 ];
 
 // Company Admin Stats Config
-export const getCompanyAdminStatsConfig = (stats: any) => [
-    { 
-        label: "Total Employees", value: stats.employees.total, sub: `${stats.employees.new_this_month}+ this month`, icon: Users, color: "text-blue-500", bg: "bg-blue-500/10", positive: true },
-    { label: "Present Today", value: stats.attendance.present_today, sub: `${stats.attendance.rate}% attendance rate`, icon: Fingerprint, color: "text-emerald-500", bg: "bg-emerald-500/10", positive: true },
-    { label: "On Leave Today", value: stats.attendance.on_leave_today, sub: `${stats.attendance.absent_today} absent`, icon: CalendarOff, color: "text-amber-500", bg: "bg-amber-500/10", positive: false },
-    { label: "Pending Leaves", value: stats.leaves.pending, sub: "Requires approval", icon: Clock, color: "text-rose-500", bg: "bg-rose-500/10", positive: stats.leaves.pending === 0 },
-]
+export interface CompanyAdminStats {
+    total_employees: number;
+    active_employees: number;
+    departments: number;
+    employees?: {
+        total?: number;
+        new_this_month?: number;
+    };
+    attendance?: {
+        present_today?: number;
+        rate?: number;
+        on_leave_today?: number;
+        absent_today?: number;
+    };
+    leaves?: {
+        pending?: number;
+    };
+}
+
+export const getCompanyAdminStatsConfig = (stats: CompanyAdminStats) => {
+    const totalEmployees = stats.employees?.total ?? stats.total_employees ?? 0;
+    const newThisMonth = stats.employees?.new_this_month ?? 0;
+    const presentToday = stats.attendance?.present_today ?? stats.active_employees ?? 0;
+    const attendanceRate = stats.attendance?.rate ?? 0;
+    const onLeaveToday = stats.attendance?.on_leave_today ?? 0;
+    const absentToday = stats.attendance?.absent_today ?? 0;
+    const pendingLeaves = stats.leaves?.pending ?? 0;
+
+    return [
+        {
+            label: "Total Employees",
+            value: totalEmployees,
+            sub: `${newThisMonth}+ this month`,
+            icon: Users,
+            color: "text-blue-500",
+            bg: "bg-blue-500/10",
+            positive: true,
+        },
+        {
+            label: "Present Today",
+            value: presentToday,
+            sub: `${attendanceRate}% attendance rate`,
+            icon: Fingerprint,
+            color: "text-emerald-500",
+            bg: "bg-emerald-500/10",
+            positive: true,
+        },
+        {
+            label: "On Leave Today",
+            value: onLeaveToday,
+            sub: `${absentToday} absent`,
+            icon: CalendarOff,
+            color: "text-amber-500",
+            bg: "bg-amber-500/10",
+            positive: false,
+        },
+        {
+            label: "Pending Leaves",
+            value: pendingLeaves,
+            sub: "Requires approval",
+            icon: Clock,
+            color: "text-rose-500",
+            bg: "bg-rose-500/10",
+            positive: pendingLeaves === 0,
+        },
+    ];
+};
 
 // Config alerts
 export const configAlerts = {
@@ -161,6 +221,6 @@ export const ROLE_LABELS: Record<string, string> = {
 
 export const ROLE_COLORS: Record<string, string> = {
     company_admin: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-    manager:       "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-    employee:      "bg-slate-500/10 text-slate-600 dark:text-slate-400",
+    manager: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+    employee: "bg-slate-500/10 text-slate-600 dark:text-slate-400",
 }

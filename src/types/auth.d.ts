@@ -15,6 +15,7 @@ declare module "next-auth" {
       id: string;
       token: string;
       role: string;
+      companyId: string;
     } & DefaultSession["user"];
   }
 }
